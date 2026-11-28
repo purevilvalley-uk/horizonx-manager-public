@@ -90,13 +90,11 @@ jobs:
           fi
           cp "$APK" hz.grayson.dev-horizonx7.apk
           BIN="$ANDROID_SDK_ROOT/build-tools/37.0.0"
-          "$BIN/zipalign" -f -p 4 hz.grayson.dev-horizonx7.apk aligned.apk
-          "$BIN/zipalign" -c -p 4 aligned.apk
-          "$BIN/apksigner" verify --verbose --print-certs aligned.apk | tee signer.txt
+          "$BIN/apksigner" verify --verbose --print-certs hz.grayson.dev-horizonx7.apk | tee signer.txt
           grep -q 'Verified using v1 scheme (JAR signing): true' signer.txt
           grep -q 'Verified using v2 scheme (APK Signature Scheme v2): true' signer.txt
           grep -q 'Verified using v3 scheme (APK Signature Scheme v3): true' signer.txt
-          "$BIN/aapt2" dump badging aligned.apk | tee badging.txt
+          "$BIN/aapt2" dump badging hz.grayson.dev-horizonx7.apk | tee badging.txt
           grep -q "package: name='hz.grayson.dev'" badging.txt
           grep -q "versionCode='2'" badging.txt
           grep -q "versionName='1.0.horizonx7'" badging.txt
@@ -104,7 +102,6 @@ jobs:
           LAUNCHERS=$(grep -c 'launchable-activity:' badging.txt || true)
           test "$LAUNCHERS" -eq 1
           grep -q 'launchable-activity: name=.me.weishu.kernelsu.ui.MainActivity' badging.txt
-          mv aligned.apk hz.grayson.dev-horizonx7.apk
           sha256sum hz.grayson.dev-horizonx7.apk
 
       - name: Upload artifact
