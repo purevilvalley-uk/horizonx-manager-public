@@ -12,8 +12,8 @@ extra["androidBuildToolsVersion"] = "37.0.0"
 extra["androidCompileNdkVersion"] = libs.versions.ndk.get()
 extra["androidSourceCompatibility"] = JavaVersion.VERSION_21
 extra["androidTargetCompatibility"] = JavaVersion.VERSION_21
-extra["managerVersionCode"] = getVersionCode()
-extra["managerVersionName"] = getVersionName()
+extra["managerVersionCode"] = project.findProperty("HORIZONX_VERSION_CODE")?.toString()?.toIntOrNull() ?: getVersionCode()
+extra["managerVersionName"] = project.findProperty("HORIZONX_VERSION_NAME")?.toString() ?: getVersionName()
 
 fun getGitCommitCount(): Int {
     val process = Runtime.getRuntime().exec(arrayOf("git", "rev-list", "--count", "HEAD"))
