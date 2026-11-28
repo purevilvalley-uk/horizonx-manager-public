@@ -1,0 +1,49 @@
+--- a/daemon/phh-superuser/Superuser/packageName
++++ b/daemon/phh-superuser/Superuser/packageName
+@@ -1 +1 @@
+-me.phh.superuser+hz.grayson.dev
+--- a/daemon/phh-superuser/Superuser/jni/su/daemon.c
++++ b/daemon/phh-superuser/Superuser/jni/su/daemon.c
+@@ -558,11 +558,11 @@
+ 			return;
+ 
+ 		while(access("/system/bin/sh", R_OK)) sleep(1);
+-		ret = setexeccon("u:r:su:s0");
++		ret = setexeccon("u:r:phhsu_daemon:s0");
+ 		execl(path, path, NULL);
+ 		LOGE("Failed to execute %s. Trying as shell script, ret = %d", path, ret);
+ 
+-		ret = setexeccon("u:r:su:s0");
++		ret = setexeccon("u:r:phhsu_daemon:s0");
+ 		execl("/system/bin/sh", "/system/bin/sh", path, NULL);
+ 		LOGE("Failed to execute %s as shell script", path);
+ 		_exit(1);
+@@ -571,7 +571,7 @@
+ }
+ 
+ static void prepare() {
+-	setfscreatecon("u:object_r:su_daemon:s0");
++	setfscreatecon("u:object_r:phhsu_daemon:s0");
+ 	mkdir("/dev/su", 0700);
+ 	prepare_su_bind();
+ 	prepare_binds();
+--- a/daemon/phh-superuser/Superuser/jni/su/su.c
++++ b/daemon/phh-superuser/Superuser/jni/su/su.c
+@@ -630,7 +630,7 @@
+ 	if(ctx->to.context && strcmp(ctx->to.context, "u:r:su_light:s0") == 0) {
+ 		setexeccon(ctx->to.context);
+ 	} else {
+-		setexeccon("u:r:su:s0");
++		setexeccon("u:r:phhsu_daemon:s0");
+     }
+ 
+     ctx->to.argv[--argc] = arg0;
+@@ -675,7 +675,7 @@
+ int main(int argc, char *argv[]) {
+     if (argc == 2 && strcmp(argv[1], "--daemon") == 0) {
+         //Everything we'll exec will be in su, not su_daemon
+-		setexeccon("u:r:su:s0");
++		setexeccon("u:r:phhsu_daemon:s0");
+         return run_daemon();
+     }
+     return su_main(argc, argv);
