@@ -6,10 +6,10 @@ package com.koushikdutta.superuser
 import android.content.ContentValues
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
+import android.net.LocalSocket
+import android.net.LocalSocketAddress
 import java.io.DataInputStream
 import java.io.File
-import java.net.LocalSocket
-import java.net.LocalSocketAddress
 import java.nio.charset.StandardCharsets
 
 const val DAEMON_SOCKET = "/dev/hz.grayson.dev.daemon"
