@@ -32,7 +32,10 @@ jobs:
           set +o pipefail
           yes | "$SDKMANAGER" --licenses >/dev/null
           set -o pipefail
-          "$SDKMANAGER" --install "platforms;android-37" "build-tools;37.0.0"
+          "$SDKMANAGER" --install "platforms;android-37.0" "build-tools;37.0.0"
+          if [ ! -e "$SDKROOT/platforms/android-37" ]; then
+            ln -s "$SDKROOT/platforms/android-37.0" "$SDKROOT/platforms/android-37"
+          fi
 
       - name: Configure signing
         shell: bash
