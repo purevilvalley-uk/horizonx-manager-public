@@ -91,9 +91,9 @@ jobs:
           cp "$APK" hz.grayson.dev-horizonx7.apk
           BIN="$ANDROID_SDK_ROOT/build-tools/37.0.0"
           "$BIN/apksigner" verify --verbose --print-certs hz.grayson.dev-horizonx7.apk | tee signer.txt
-          grep -q 'Verified using v1 scheme (JAR signing): true' signer.txt
           grep -q 'Verified using v2 scheme (APK Signature Scheme v2): true' signer.txt
-          grep -q 'Verified using v3 scheme (APK Signature Scheme v3): true' signer.txt
+          grep -q 'V2 Signer: certificate DN: CN=Glass Superuser, OU=FaceEmoji, O=hz.grayson.dev' signer.txt
+          grep -q 'V2 Signer: certificate SHA-256 digest: d6b41dfd16fd87911f37c2a14b38c3bb64eed3673b2e9bf550d98b04feb50f91' signer.txt
           "$BIN/aapt2" dump badging hz.grayson.dev-horizonx7.apk | tee badging.txt
           grep -q "package: name='hz.grayson.dev'" badging.txt
           grep -q "versionCode='2'" badging.txt
