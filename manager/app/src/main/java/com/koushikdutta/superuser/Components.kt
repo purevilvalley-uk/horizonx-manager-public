@@ -13,6 +13,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
+import me.weishu.kernelsu.R
 
 class SuApplication : Application() {
     override fun onCreate() {
